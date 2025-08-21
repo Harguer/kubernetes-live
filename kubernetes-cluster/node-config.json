@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    {
+      "node_ip": "10.0.0.5",
+      "ssh_private_key_path": "/home/pi/.ssh/id_rsa",
+      "ssh_user": "pi"
+    }
+  ]
+}
+
