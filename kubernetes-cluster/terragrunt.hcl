@@ -1,7 +1,19 @@
-# terragrunt.hcl
+# Deprecated entrypoint.
+#
+# This stack is no longer used. The active Kubernetes Terragrunt stacks live under:
+#   kubernetes-cluster/live-pi/k8s-pi-master1
+#   kubernetes-cluster/live-pi/k8s-pi-node1
+#   kubernetes-cluster/live-pi/k8s-pi-node2
+#   kubernetes-cluster/live-pi/k8s-pi-node3
+#
+# Keep this file only as a guardrail so the old single-stack layout is not used by mistake.
+
 terraform {
-  source = "git@gitpi.davidsghome.com:harguer/terraform-modules.git//kubernetes-cluster?ref=main"
-  # source = "/home/pi/git/k8s-modules-terraform/terraform-modules/kubernetes-cluster"
+  source = "git@github.com:harguer/terraform-modules.git//kubernetes-cluster?ref=main"
+  before_hook "abort_deprecated_stack" {
+    commands = ["init", "plan", "apply", "destroy", "refresh", "import"]
+    execute  = ["bash", "-lc", "cat >&2 <<'EOF'\n${local.deprecated_message}\nEOF\nexit 1"]
+  }
 }
 
 include "root" {
@@ -9,17 +21,13 @@ include "root" {
 }
 
 locals {
-  node_config = jsondecode(file("${get_terragrunt_dir()}/node-config.json"))
-}
+  deprecated_message = <<-EOT
+    Deprecated stack: do not run Terragrunt from kubernetes-cluster/.
 
-inputs = {
-  nodes                          = local.node_config.nodes
-  ssh_user                       = "pi"
-  ssh_private_key_path            = "~/.ssh/id_rsa_node3.pub"
-  control_plane_ip               = "k8-pi-master1"
-  kubernetes_version             = "1.30.5-1.1"
-  crio_version                   = "1.30"
-  os_name                        = "Debian_12"
-  control_plane_user             = "pi"
-  control_plane_private_key_path = "~/.ssh/id_rsa"
+    Use one of the active live-pi stacks instead:
+      - kubernetes-cluster/live-pi/k8s-pi-master1
+      - kubernetes-cluster/live-pi/k8s-pi-node1
+      - kubernetes-cluster/live-pi/k8s-pi-node2
+      - kubernetes-cluster/live-pi/k8s-pi-node3
+  EOT
 }

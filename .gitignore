@@ -4,7 +4,6 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
-terragrunt-debug.tfvars.json
 
 # Ignore crash log files
 crash.log
@@ -51,3 +50,6 @@ provider.tf
 .DS_Store
 Thumbs.db
 
+
+# Ignore local Terragrunt debug variable dumps
+**/terragrunt-debug.tfvars.json

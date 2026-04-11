@@ -19,10 +19,11 @@ remote_state {
   config = {
     bucket                      = local.bucket
     key                         = "${path_relative_to_include()}/terraform.tfstate"
+    #use_lockfile                = true
     #region                      = local.aws_region
     access_key                  = "${get_env("AWS_ACCESS_KEY_ID", "")}"
     secret_key                  = "${get_env("AWS_SECRET_ACCESS_KEY", "")}"
-    endpoint                    = "http://192.168.1.202:9000"
+    endpoint                    = "http://minio.example.com:9000"
     skip_credentials_validation = true
     skip_requesting_account_id  = true
     skip_metadata_api_check     = true
@@ -49,7 +50,7 @@ provider "aws" {
   skip_requesting_account_id  = true
   use_path_style              = true
   endpoints {
-    s3 = "http://192.168.1.202:9000"
+    s3 = "http://minio.example.com:9000"
   }
 }
 EOF
